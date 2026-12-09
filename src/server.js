@@ -5,6 +5,10 @@ async function main() {
     ? postgresRepository(process.env.DATABASE_URL)
     : memoryRepository();
   await repo.init();
+
+
+
+
   const server = createApp(repo).listen(Number(process.env.PORT || 3000), '0.0.0.0');
   async function shutdown() {
     server.close(async () => {
